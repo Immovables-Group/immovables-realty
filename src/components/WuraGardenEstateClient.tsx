@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, CheckCircle } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import EstateInvestmentSummary from "@/components/experience/EstateInvestmentSummary";
 import type { Estate } from "@/../sanity/lib/sanity-data";
 
 interface WuraGardenEstateClientProps {
@@ -66,6 +67,8 @@ export default function WuraGardenEstateClient({ estate }: WuraGardenEstateClien
           { name: estate.name, href: "/wura-garden-estate" },
         ]}
       />
+
+      <EstateInvestmentSummary slug="wura-garden-estate" estate={estate} />
 
       {/* Full-Size Flyer Image Section */}
       <section className="py-12 bg-white">

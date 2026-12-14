@@ -11,7 +11,10 @@ export const metadata = {
 };
 
 export default async function PrimeHavenEstatePage() {
-  const estate = await getEstateByIdWithFallback('prime-haven-grove-estate');
+  // The CMS has used both slugs for this estate; try the current one, then the seeded one.
+  const estate =
+    (await getEstateByIdWithFallback('prime-haven-grove-estate')) ??
+    (await getEstateByIdWithFallback('prime-haven-estate'));
 
   if (!estate) {
     notFound();

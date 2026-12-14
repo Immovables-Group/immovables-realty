@@ -3,6 +3,7 @@ import {
   getEstatesWithFallback,
   getTestimonialsWithFallback,
   getPropertiesWithFallback,
+  getBlogPostsWithFallback,
 } from "@/sanity/lib/sanity-data";
 
 export const metadata = {
@@ -17,10 +18,11 @@ export const revalidate = 60; // Revalidate every 60 seconds
 
 export default async function Home() {
   // Fetch data from Sanity (with fallbacks)
-  const [estates, testimonials, properties] = await Promise.all([
+  const [estates, testimonials, properties, posts] = await Promise.all([
     getEstatesWithFallback(),
     getTestimonialsWithFallback(),
     getPropertiesWithFallback(),
+    getBlogPostsWithFallback(),
   ]);
 
   return (
@@ -28,6 +30,7 @@ export default async function Home() {
       estates={estates}
       testimonials={testimonials}
       properties={properties}
+      posts={posts}
     />
   );
 }

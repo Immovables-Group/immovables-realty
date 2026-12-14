@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, CheckCircle } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import EstateInvestmentSummary from "@/components/experience/EstateInvestmentSummary";
 import type { Estate } from "@/../sanity/lib/sanity-data";
 
 interface PrimeHavenEstateClientProps {
@@ -61,6 +62,8 @@ export default function PrimeHavenEstateClient({ estate }: PrimeHavenEstateClien
           { name: estate.name, href: "/prime-haven-estate" },
         ]}
       />
+
+      <EstateInvestmentSummary slug="prime-haven-estate" estate={estate} />
 
       {/* Full-Size Flyer Image Section */}
       <section className="py-12 bg-white">

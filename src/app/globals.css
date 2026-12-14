@@ -30,3 +30,119 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #F47A20;
 }
+
+/* ------------------------------------------------------------------
+   Premium experience design system (see docs/redesign/02-design-system.md)
+------------------------------------------------------------------ */
+:root {
+  --ir-blue: #0c3b82;
+  --ir-navy: #071a3d;
+  --ir-ink: #040f26;
+  --ir-orange: #f47a20;
+  --ir-gold: #c9a45c;
+  --ir-ivory: #f7f4ee;
+}
+
+@layer components {
+  .ir-container {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .ir-eyebrow {
+    @apply inline-flex items-center gap-3 font-montserrat text-[11px] font-semibold uppercase tracking-eyebrow;
+  }
+  .ir-eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current opacity-70;
+  }
+  .ir-display {
+    @apply font-display font-medium leading-[1.02] tracking-[-0.01em];
+  }
+  .ir-btn {
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-7 py-4 font-montserrat text-sm font-semibold tracking-wide transition-all duration-300 ease-cinematic focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  .ir-btn-primary {
+    @apply ir-btn bg-brand-orange text-white hover:bg-[#e06a12] focus-visible:ring-brand-orange;
+  }
+  .ir-btn-ghost {
+    @apply ir-btn border border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:ring-white;
+  }
+  .ir-btn-outline {
+    @apply ir-btn border border-brand-navy/20 text-brand-navy hover:border-brand-navy hover:bg-brand-navy hover:text-white focus-visible:ring-brand-blue;
+  }
+  .ir-hairline {
+    @apply border-white/10;
+  }
+  .ir-field {
+    @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/40 transition focus:border-brand-gold focus:outline-none focus:ring-1 focus:ring-brand-gold;
+  }
+  .ir-field option {
+    @apply bg-brand-navy text-white;
+  }
+  .ir-label {
+    @apply mb-2 block font-montserrat text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60;
+  }
+}
+
+/* Architectural grid used behind dark sections */
+.ir-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 30%, transparent 75%);
+}
+.ir-grid-bg-light {
+  background-image:
+    linear-gradient(rgba(7, 26, 61, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 26, 61, 0.06) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+}
+
+/* Kinetic typography: words start hidden only when JS + motion are allowed */
+.ir-motion .ir-word {
+  display: inline-block;
+  will-change: transform;
+}
+.ir-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ir-no-scrollbar {
+  scrollbar-width: none;
+}
+.ir-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Initial states only apply once the head script confirms motion is allowed */
+.ir-motion .ir-word {
+  transform: translateY(110%);
+}
+.ir-motion .ir-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.ir-motion .ir-intro {
+  opacity: 0;
+}
+.font-display {
+  font-variant-numeric: lining-nums;
+}
