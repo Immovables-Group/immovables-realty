@@ -18,10 +18,10 @@ const FEATURED_IDS = [
 ];
 
 /**
- * Testimonials are hidden until genuine client testimonials are confirmed.
- * Set NEXT_PUBLIC_SHOW_TESTIMONIALS=true once Sanity holds verified entries.
+ * Testimonials come from Sanity (with code fallbacks). The owner chose to keep
+ * the existing testimonials; set NEXT_PUBLIC_SHOW_TESTIMONIALS=false to hide them.
  */
-const SHOW_TESTIMONIALS = process.env.NEXT_PUBLIC_SHOW_TESTIMONIALS === "true";
+const SHOW_TESTIMONIALS = process.env.NEXT_PUBLIC_SHOW_TESTIMONIALS !== "false";
 
 function formatDate(d: string) {
   const date = new Date(d);
